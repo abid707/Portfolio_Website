@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="WhatsApp Image 2026-01-20 at 23.14.52.jpeg">
+    <title>Abid Hossen | Embedded System Programmer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #22d3ee;
+            box-shadow: 0 10px 30px -10px rgba(34, 211, 238, 0.2);
+        }
+
+        .modal-overlay {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .hidden {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .flex-modal {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .video-container-9-16 {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            aspect-ratio: 9 / 16;
+            background: #000;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 2px solid #22d3ee;
+        }
+
+        nav {
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+
+    <a href="https://wa.me/8801567929587" target="_blank"
+        class="fixed bottom-6 right-6 z-50 bg-[#25D366] p-4 rounded-full shadow-lg hover:scale-110 transition-transform flex items-center justify-center">
+        <i data-lucide="message-circle" class="text-white w-8 h-8"></i>
+    </a>
+
+    <div id="videoModal"
+        class="hidden modal-overlay fixed inset-0 z-[150] bg-slate-950/95 flex flex-col items-center justify-center p-4 backdrop-blur-md">
+        <div class="relative flex flex-col items-center max-w-full">
+            
+            <div class="video-container-9-16 shadow-2xl">
+                <video id="resumeVideo" controls class="w-full h-full">
+                    <source id="videoSource" src="" type="video/mp4">
+                </video>
+            </div>
+            
+            <p id="videoTitle" class="mt-4 text-cyan-400 font-mono text-xs uppercase tracking-widest">Abid Hossen | Video Resume</p>
+            
+            <button onclick="closeModal()"
+                class="mt-8 bg-white text-slate-900 px-8 py-3 rounded-xl flex items-center gap-2 font-bold hover:bg-cyan-400 transition-all active:scale-95 shadow-xl">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i> BACK
+            </button>
+        </div>
+    </div>
+
+    <div id="imageModal" class="hidden modal-overlay fixed inset-0 z-[110] bg-black/95 items-center justify-center p-4">
+        <button onclick="closeImageModal()"
+            class="absolute top-6 right-6 text-white hover:text-cyan-400 transition z-[120]">
+            <i data-lucide="x" class="w-10 h-10"></i>
+        </button>
+        <div class="relative max-w-5xl w-full flex justify-center">
+            <img id="modalFullImg" src=""
+                class="max-w-full max-h-[90vh] rounded-lg shadow-2xl border border-slate-800 object-contain">
+        </div>
+    </div>
+
+    <style>
+    .nav-dropdown:hover .dropdown-menu {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateY(0) !important;
+    }
+</style>
+
+<nav class="fixed top-0 left-0 w-full z-[100] border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-4 logo-container">
+            <img src="WhatsApp Image 2026-01-20 at 23.14.52.jpeg" alt="Logo"
+                class="w-10 h-10 rounded-full border-2 border-cyan-400 object-cover transition-all duration-300">
+            <h1 class="text-sm md:text-lg font-bold tracking-tight">
+                <span class="text-cyan-400">Abid</span>
+            </h1>
+        </div>
+
+        <div class="flex items-center space-x-4 md:space-x-8 text-white font-semibold text-xs md:text-sm">
+            <a href="#about" class="hover:text-cyan-400 transition">About</a>
+            
+            <div class="relative nav-dropdown group">
+                <button class="flex items-center gap-1 hover:text-cyan-400 transition py-2">
+                    Projects <i data-lucide="chevron-down" class="w-3 h-3 md:w-4 md:h-4"></i>
+                </button>
+                
+                <div class="dropdown-menu absolute top-full left-0 w-40 md:w-48 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl hidden opacity-0 transition-all duration-200 transform translate-y-2 overflow-hidden">
+                    <a href="#embedded" class="flex items-center gap-3 px-4 py-3 hover:bg-cyan-500/10 hover:text-cyan-400 transition border-b border-slate-800/50">
+                        <i data-lucide="cpu" class="w-4 h-4 text-cyan-500"></i> Embedded Project
+                    </a>
+                    <a href="#c/c++" class="flex items-center gap-3 px-4 py-3 hover:bg-cyan-500/10 hover:text-cyan-400 transition">
+                        <i data-lucide="binary" class="w-4 h-4 text-cyan-500"></i> C/C++ Project
+                    </a>
+                </div>
+            </div>
+            <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+        </div>
+    </div>
+</nav>
+
+    <section id="about" class="max-w-6xl mx-auto px-6 pt-32 pb-20 flex flex-col md:flex-row items-center gap-12">
+        <div class="flex-1 text-center md:text-left">
+            <h2 class="text-5xl md:text-6xl font-extrabold mb-4 leading-tight">Hi, I'm <span
+                    class="text-cyan-400">Abid Hossen</span>.</h2>
+            <p class="text-xl text-slate-400 mb-8 max-w-lg">
+                CSE Student & Intern at Embedded System Programmer at <a href="https://droidco.co"
+                    target="_blank" class="text-cyan-400 hover:underline">Droidco.co</a>.
+                Passionate about Technology and Problem Solving.
+            </p>
+            <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                <a href="#contact"
+                    class="bg-cyan-500 hover:bg-cyan-600 text-slate-900 px-8 py-3 rounded-lg font-bold transition shadow-lg shadow-cyan-500/20">
+                    Get In Touch
+                </a>
+                <button onclick="openModal('WhatsApp Video 2026-01-20 at 23.15.01.mp4', 'Abid Hossen | Video Resume')"
+                    class="border border-cyan-500 text-cyan-400 hover:bg-cyan-500/10 px-8 py-3 rounded-lg font-bold flex items-center gap-2 transition">
+                    <i data-lucide="play-circle" class="w-5 h-5"></i> Watch Resume
+                </button>
+                <a href="CV.pdf" target="_blank"
+                    class="border border-cyan-500 text-cyan-400 hover:bg-cyan-500/10 px-6 py-3 rounded-lg font-bold flex items-center gap-2 transition min-w-[160px] justify-center">
+                    <i data-lucide="eye" class="w-5 h-5"></i> View CV
+                </a>
+            </div>
+        </div>
+        <div class="w-64 h-64 rounded-2xl overflow-hidden border-4 border-cyan-500/20 shadow-2xl shadow-cyan-500/10">
+            <img src="WhatsApp Image 2026-01-20 at 23.14.53.jpeg" alt="Junayed Ahmed" class="w-full h-full object-cover">
+        </div>
+    </section>
+
+    <section id="c/c++" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800">
+        <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+            <i data-lucide="binary" class="text-cyan-400"></i> C/C++ Projects
+        </h3>
+    
+        <div class="grid md:grid-cols-1 gap-10">
+            <div
+                class="group/card relative bg-slate-900/40 border border-white/5 rounded-[2rem] p-6 hover:border-cyan-500/50 transition-all duration-500 hover:shadow-[0_0_40px_-10px_rgba(34,211,238,0.2)] flex flex-col md:flex-row gap-8">
+    
+                <div class="md:w-1/2 flex flex-col gap-4">
+                    <div class="group/image relative h-64 overflow-hidden rounded-2xl cursor-pointer"
+                        onclick="openImageModal('projectPic.jpeg')">
+                        <img src="projectPic.jpeg" alt="Algorithm Visualization"
+                            class="w-full h-full object-cover transform group-hover/image:scale-105 transition duration-700">
+                        <div
+                            class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover/image:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                            <div
+                                class="bg-white text-slate-900 px-5 py-2.5 rounded-full flex items-center gap-2 font-bold transform translate-y-4 group-hover/image:translate-y-0 transition duration-300">
+                                <i data-lucide="maximize-2" class="w-5 h-5"></i>
+                                <span>View Image</span>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <button onclick="openModal('URL_Shortener.mp4', 'Document Version Tracker')"
+                        class="w-full bg-slate-800 hover:bg-cyan-500 hover:text-slate-900 text-cyan-400 py-3 rounded-xl flex items-center justify-center gap-2 font-bold transition duration-300">
+                        <i data-lucide="play-circle" class="w-5 h-5"></i> Watch Simulation
+                    </button>
+                </div>
+    
+                <div class="md:w-1/2 flex flex-col justify-center">
+                    <h4 class="text-3xl font-bold text-white group-hover/card:text-cyan-400 transition-colors">Document Version Tracker</h4>
+    
+                    <div class="flex flex-wrap gap-2 mt-4 mb-6">
+                        <span
+                            class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-cyan-500/10 text-cyan-400 rounded border border-cyan-500/20">C++</span>
+                        <span
+                            class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-slate-800 text-slate-400 rounded border border-slate-700">Data Structure</span>
+                        <span
+                            class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-slate-800 text-slate-400 rounded border border-slate-700">Linked List</span>
+                    </div>
+    
+                    <p class="text-slate-400 text-lg leading-relaxed mb-8">
+                       Document Version Tracker is a lightweight document version control system that allows users to track, commit, undo, redo, and revert changes efficiently. With persistent storage and a simple interface, it ensures your document history is always safe and accessible.
+                    </p>
+    
+                    <div class="pt-6 border-t border-white/5">
+                        <a href="https://github.com/abid707/Document-Version-Tracker/blob/main/code.cpp" target="_blank"
+                            class="inline-flex items-center gap-3 text-md font-bold text-white bg-slate-800 px-6 py-3 rounded-xl hover:bg-white hover:text-slate-950 transition-all duration-300">
+                            <i data-lucide="github" class="w-5 h-5"></i> View Source Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section id="embedded" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800">
+        <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+            <i data-lucide="cpu" class="text-cyan-400"></i> Embedded Projects</h3>
+        <div class="grid md:grid-cols-2 gap-10">
+
+            <div
+                class="group/card relative bg-slate-900/40 border border-white/5 rounded-[2rem] p-5 hover:border-cyan-500/50 transition-all duration-500 hover:shadow-[0_0_40px_-10px_rgba(34,211,238,0.2)] flex flex-col">
+                <div class="group/image relative h-64 mb-6 overflow-hidden rounded-2xl cursor-pointer"
+                    onclick="openImageModal('Dustbin.jpeg')">
+                    <img src="Dustbin.jpeg"
+                        class="w-full h-full object-cover transform group-hover/image:scale-105 transition duration-700">
+                    <div
+                        class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover/image:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                        <div
+                            class="bg-white text-slate-900 px-5 py-2.5 rounded-full flex items-center gap-2 font-bold transform translate-y-4 group-hover/image:translate-y-0 transition duration-300">
+                            <i data-lucide="maximize-2" class="w-5 h-5"></i>
+                            <span>View Diagram</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-2 flex flex-col flex-1">
+                    <h4 class="text-2xl font-bold text-white group-hover/card:text-cyan-400 transition-colors">Smart Dustbin</h4>
+                    <div class="flex flex-wrap gap-2 mt-3 mb-4">
+                        <span
+                            class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-cyan-500/10 text-cyan-400 rounded border border-cyan-500/20">Arduino
+                            Mega</span>
+                        <span
+                            class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-slate-800 text-slate-400 rounded border border-slate-700">Membrane
+                            Keypad</span>
+                        <span
+                            class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-slate-800 text-slate-400 rounded border border-slate-700">Seven
+                            Segment Display</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Implementation of a multi-layer
+                        authentication
+                        hub utilizing encrypted input processing and real-time Seven Segment visual feedback.</p>
+                    <div class="mt-auto pt-4 border-t border-white/5">
+                        <a href="https://github.com/jahmed9832/Embedded-Project/blob/main/leon_project.ino"
+                            target="_blank"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-slate-300 hover:text-cyan-400 transition">
+                            <i data-lucide="github" class="w-4 h-4"></i> View Source Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="group/card relative bg-slate-900/40 border border-white/5 rounded-[2rem] p-5 hover:border-cyan-500/50 transition-all duration-500 hover:shadow-[0_0_40px_-10px_rgba(34,211,238,0.2)] flex flex-col">
+                <div class="group/image relative h-64 mb-6 overflow-hidden rounded-2xl">
+                    <img src="IMG-20251125-WA0065.jpg"
+                        class="w-full h-full object-cover transform group-hover/image:scale-105 transition duration-700">
+                    <div
+                        class="absolute inset-0 bg-slate-950/80 opacity-0 group-hover/image:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-3 backdrop-blur-sm">
+                        <button onclick="openImageModal('IMG-20251125-WA0065.jpg')"
+                            class="w-40 bg-cyan-500 text-slate-950 py-2.5 rounded-xl flex items-center justify-center gap-2 font-bold hover:bg-cyan-400 transition">
+                            <i data-lucide="image" class="w-4 h-4"></i> View Photo
+                        </button>
+                        <button onclick="openModal('obs-video.mp4', 'Obstacle Avoiding Car')"
+                            class="w-40 bg-white text-slate-950 py-2.5 rounded-xl flex items-center justify-center gap-2 font-bold hover:bg-slate-200 transition">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i> Play Demo
+                        </button>
+                    </div>
+                </div>
+                <div class="px-2 flex flex-col flex-1">
+                    <h4 class="text-2xl font-bold text-white group-hover/card:text-cyan-400 transition-colors">Obstacle
+                        Avoiding Car</h4>
+                    <div class="flex flex-wrap gap-2 mt-3 mb-4">
+                        <span
+                            class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-cyan-500/10 text-cyan-400 rounded border border-cyan-500/20">Arduino
+                            Uno</span>
+                        <span
+                            class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-slate-800 text-slate-400 rounded border border-slate-700">L298N
+                            Driver</span>
+                        <span
+                            class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-slate-800 text-slate-400 rounded border border-slate-700">HC-SR04
+                            Sensor</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Autonomous robotic vehicle featuring
+                        ultrasonic
+                        sensor and servo-guided scanning for intelligent pathfinding.</p>
+                    <div class="mt-auto pt-4 border-t border-white/5">
+                        <a href="https://github.com/jahmed9832/Embedded-Project/blob/main/ObstacleAvoidingCar.ino"
+                            target="_blank"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-slate-300 hover:text-cyan-400 transition">
+                            <i data-lucide="github" class="w-4 h-4"></i> View Source Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="group/card relative bg-slate-900/40 border border-white/5 rounded-[2rem] p-5 hover:border-cyan-500/50 transition-all duration-500 hover:shadow-[0_0_40px_-10px_rgba(34,211,238,0.2)] flex flex-col">
+                <div class="group/image relative h-64 mb-6 overflow-hidden rounded-2xl cursor-pointer"
+                    onclick="openImageModal('DHT_Project.png')">
+                    <img src="DHT_Project.png"
+                        class="w-full h-full object-cover transform group-hover/image:scale-105 transition duration-700">
+                    <div
+                        class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover/image:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                        <div
+                            class="bg-white text-slate-900 px-5 py-2.5 rounded-full flex items-center gap-2 font-bold transform translate-y-4 group-hover/image:translate-y-0 transition duration-300">
+                            <i data-lucide="maximize-2" class="w-5 h-5"></i>
+                            <span>View Diagram</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-2 flex flex-col flex-1">
+                    <h4 class="text-2xl font-bold text-white group-hover/card:text-cyan-400 transition-colors">Climate
+                        Detection Hub</h4>
+                    <div class="flex flex-wrap gap-2 mt-3 mb-4">
+                        <span
+                            class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-cyan-500/10 text-cyan-400 rounded border border-cyan-500/20">DHT22
+                            Sensor</span>
+                        <span
+                            class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-slate-800 text-slate-400 rounded border border-slate-700">16X2
+                            I2C
+                            LCD</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">High-accuracy environmental monitor that
+                        triggers
+                        automated cooling systems based on real-time temperature thresholds.</p>
+                    <div class="mt-auto pt-4 border-t border-white/5">
+                        <a href="https://github.com/jahmed9832/Embedded-Project/blob/main/DHT_project.ino"
+                            target="_blank"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-slate-300 hover:text-cyan-400 transition">
+                            <i data-lucide="github" class="w-4 h-4"></i> View Source Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="group/card relative bg-slate-900/40 border border-white/5 rounded-[2rem] p-5 hover:border-cyan-500/50 transition-all duration-500 hover:shadow-[0_0_40px_-10px_rgba(34,211,238,0.2)] flex flex-col">
+                <div class="group/image relative h-64 mb-6 overflow-hidden rounded-2xl cursor-pointer"
+                    onclick="openImageModal('Traffic_Control.png')">
+                    <img src="Traffic_Control.png"
+                        class="w-full h-full object-cover transform group-hover/image:scale-105 transition duration-700">
+                    <div
+                        class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover/image:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                        <div
+                            class="bg-white text-slate-900 px-5 py-2.5 rounded-full flex items-center gap-2 font-bold transform translate-y-4 group-hover/image:translate-y-0 transition duration-300">
+                            <i data-lucide="maximize-2" class="w-5 h-5"></i>
+                            <span>View Diagram</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-2 flex flex-col flex-1">
+                    <h4 class="text-2xl font-bold text-white group-hover/card:text-cyan-400 transition-colors">Traffic
+                        Control System</h4>
+                    <div class="flex flex-wrap gap-2 mt-3 mb-4">
+                        <span
+                            class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-cyan-500/10 text-cyan-400 rounded border border-cyan-500/20">Arduino
+                            Nano</span>
+                        <span
+                            class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-slate-800 text-slate-400 rounded border border-slate-700">Dual
+                            Control</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">A smart intersection controller featuring
+                        synchronized timing cycles and manual override capabilities via hardware pushbuttons.</p>
+                    <div class="mt-auto pt-4 border-t border-white/5">
+                        <a href="https://github.com/jahmed9832/Embedded-Project/blob/main/TraficControlProject.ino"
+                            target="_blank"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-slate-300 hover:text-cyan-400 transition">
+                            <i data-lucide="github" class="w-4 h-4"></i> View Source Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    
+    <footer id="contact" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800">
+        <div class="grid md:grid-cols-2 gap-12 items-start">
+            <div>
+                <h3 class="text-3xl font-bold mb-4 text-white">Let's Connect</h3>
+                <p class="text-slate-400 mb-8">Let’s build the next generation of hardware-software integrated systems together.</p>
+
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4">
+                        <div class="p-3 bg-slate-800 rounded-lg text-cyan-400"><i data-lucide="mail"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase font-bold tracking-widest">Email Me</p>
+                            <a href="mailto:mdabid7177@gmail.com"
+                                class="text-slate-200 hover:text-cyan-400 transition">mdabid7177@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="p-3 bg-slate-800 rounded-lg text-cyan-400"><i data-lucide="phone"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase font-bold tracking-widest">Call</p>
+                            <a href="tel:+8801567929587" class="text-slate-200 hover:text-cyan-400 transition">+880
+                                1567929587</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="p-3 bg-slate-800 rounded-lg text-cyan-400"><i data-lucide="map-pin"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase font-bold tracking-widest">Location</p>
+                            <a class="text-slate-200 hover:text-cyan-400 transition">Dhaka, Bangladesh</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white/5 p-8 md:p-10 rounded-[2.5rem] border border-white/5 backdrop-blur-sm shadow-2xl">
+                <div class="flex items-center justify-between mb-8">
+                    <h4 class="text-2xl font-bold text-white tracking-tight">Social</h4>
+                    <span class="flex h-2 w-2 rounded-full bg-cyan-500 animate-pulse"></span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="https://www.linkedin.com/in/abidcode007" target="_blank"
+                        class="flex items-center gap-3 p-4 bg-slate-900/50 border border-white/5 rounded-2xl hover:bg-indigo-600 hover:border-indigo-400 transition-all duration-300 group">
+                        <i data-lucide="linkedin"
+                            class="w-5 h-5 text-indigo-400 group-hover:text-white transition-colors"></i>
+                        <span class="font-bold text-sm group-hover:text-white">LinkedIn</span>
+                    </a>
+
+                    <a href="https://github.com/abid707" target="_blank"
+                        class="flex items-center gap-3 p-4 bg-slate-900/50 border border-white/5 rounded-2xl hover:bg-white hover:border-white transition-all duration-300 group">
+                        <i data-lucide="github"
+                            class="w-5 h-5 text-white group-hover:text-slate-950 transition-colors"></i>
+                        <span class="font-bold text-sm group-hover:text-slate-950">GitHub</span>
+                    </a>
+
+                    <a href="https://wa.me/8801567929587" target="_blank"
+                        class="flex items-center gap-3 p-4 bg-slate-900/50 border border-white/5 rounded-2xl hover:bg-green-600 hover:border-green-400 transition-all duration-300 group">
+                        <i data-lucide="message-circle"
+                            class="w-5 h-5 text-green-400 group-hover:text-white transition-colors"></i>
+                        <span class="font-bold text-sm group-hover:text-white">WhatsApp</span>
+                    </a>
+
+                    <a href="https://t.me/abid7077" target="_blank"
+                        class="flex items-center gap-3 p-4 bg-slate-900/50 border border-white/5 rounded-2xl hover:bg-sky-500 hover:border-sky-300 transition-all duration-300 group">
+                        <i data-lucide="send" class="w-5 h-5 text-sky-400 group-hover:text-white transition-colors"></i>
+                        <span class="font-bold text-sm group-hover:text-white">Telegram</span>
+                    </a>
+
+                    <a href="https://www.facebook.com/share/1AjFJ3zXva/" target="_blank"
+                        class="flex items-center gap-3 p-4 bg-slate-900/50 border border-white/5 rounded-2xl hover:bg-blue-600 hover:border-blue-400 transition-all duration-300 group">
+                        <i data-lucide="facebook"
+                            class="w-5 h-5 text-blue-400 group-hover:text-white transition-colors"></i>
+                        <span class="font-bold text-sm group-hover:text-white">Facebook</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/max_abid/?hl=en" target="_blank"
+                        class="flex items-center gap-3 p-4 bg-slate-900/50 border border-white/5 rounded-2xl hover:bg-pink-600 hover:border-pink-400 transition-all duration-300 group">
+                        <i data-lucide="instagram"
+                            class="w-5 h-5 text-pink-400 group-hover:text-white transition-colors"></i>
+                        <span class="font-bold text-sm group-hover:text-white">Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <p class="mt-20 text-center text-slate-600 text-sm">© 2026 Developed by Abid Hossen. All the Rights are Reserved.</p>
+    </footer>
+
+
+
+    <script>
+        lucide.createIcons();
+
+        function openModal(src, title) {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('resumeVideo');
+            const titleEl = document.getElementById('videoTitle');
+
+            video.src = src;
+            titleEl.innerText = title;
+            
+            modal.classList.remove('hidden');
+            modal.style.display = 'flex';
+            video.play();
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('resumeVideo');
+
+            modal.classList.add('hidden');
+            modal.style.display = 'none';
+            video.pause();
+            video.src = "";
+            document.body.style.overflow = 'auto';
+        }
+
+        const imageModal = document.getElementById('imageModal');
+        const modalFullImg = document.getElementById('modalFullImg');
+
+        function openImageModal(imgSrc) {
+            modalFullImg.src = imgSrc;
+            imageModal.classList.remove('hidden');
+            imageModal.classList.add('flex-modal');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            imageModal.classList.add('hidden');
+            imageModal.classList.remove('flex-modal');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function (event) {
+            const vModal = document.getElementById('videoModal');
+            const iModal = document.getElementById('imageModal');
+            if (event.target == vModal) closeModal();
+            if (event.target == iModal) closeImageModal();
+        }
+    </script>
+</body>
+</html>
